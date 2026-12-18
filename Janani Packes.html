@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Janani Packes | Corrugated and carton boxes in Coimbatore</title>
+<meta name="claude:search" content="Modern website for Janani Packes, a corrugated and carton box maker in Ganapathy, Coimbatore. A glowing 3D box seals itself as you scroll, bento-style cards show products, rating and hours, and a box size tool previews dimensions and copies an enquiry. Also known as a packaging company or cardboard box supplier site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@property --w{syntax:'<length>';inherits:true;initial-value:100px}
+@property --h{syntax:'<length>';inherits:true;initial-value:100px}
+@property --d{syntax:'<length>';inherits:true;initial-value:100px}
+:root{--bg:#EEF1F5;--card:#FFFFFF;--ink:#0B0F14;--mute:#5A6575;--line:#0B0F1418;--glass:#FFFFFFB8;--a1:#FFB867;--a2:#F2711C;--glow:#FF9A4D55;--glow2:#4D7CFF33;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#090D13;--card:#111822;--ink:#F3F6FA;--mute:#93A0B2;--line:#FFFFFF16;--glass:#111822B3;--glow:#FF8A3D40;--glow2:#4D7CFF40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#090D13;--card:#111822;--ink:#F3F6FA;--mute:#93A0B2;--line:#FFFFFF16;--glass:#111822B3;--glow:#FF8A3D40;--glow2:#4D7CFF40;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:90px;scroll-behavior:smooth;overflow-x:clip}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7vw,6rem)}
+h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+h3{font-size:1.5rem;letter-spacing:-.02em}
+p{margin:0 0 1rem;color:var(--mute);max-width:56ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+
+/* nav */
+nav{position:fixed;z-index:50;left:0;right:0;top:calc(12px + env(safe-area-inset-top,0px));display:flex;justify-content:center;pointer-events:none}
+.pill{pointer-events:auto;display:flex;align-items:center;gap:2rem;padding:.55rem .6rem .55rem 1.3rem;background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:99px;box-shadow:0 10px 40px #0002}
+.logo{font:700 1.1rem "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:.5rem}
+.logo img{width:2rem;height:2rem;display:block;object-fit:contain;border-radius:50%;background:#fff;filter:invert(1);box-shadow:0 0 0 1px var(--line)}
+.links{display:flex;gap:1.5rem;font-weight:500;font-size:.95rem}
+.links a{text-decoration:none;color:var(--mute);transition:color .2s}.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--a1),var(--a2));color:#1A0E03;font:600 1rem Figtree,sans-serif;padding:.85rem 1.5rem;border:0;border-radius:99px;text-decoration:none;cursor:pointer;box-shadow:0 8px 30px -6px var(--a2);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 14px 36px -6px var(--a2)}
+.btn.sm{padding:.55rem 1.1rem;font-size:.92rem;box-shadow:none}
+.btn.ghost{background:var(--glass);color:var(--ink);border:1px solid var(--line);box-shadow:none;backdrop-filter:blur(10px)}
+
+/* 3D box */
+.scene{perspective:1200px;display:grid;place-items:center}
+.box{position:relative;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(var(--ry,-30deg));transition:--w .6s cubic-bezier(.2,.8,.2,1),--h .6s cubic-bezier(.2,.8,.2,1),--d .6s cubic-bezier(.2,.8,.2,1)}
+.f{position:absolute;left:50%;top:50%;display:grid;place-content:center;text-align:center;color:#2A1604;overflow:hidden;
+ background:repeating-linear-gradient(90deg,#6b3b0a1c 0 2px,#0000 2px 6px),linear-gradient(160deg,#F2C48C,#C98B49);outline:1px solid #7a4a1a55}
+.front,.back{width:var(--w);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--w)/-2)}
+.left,.right{width:var(--d);height:var(--h);margin:calc(var(--h)/-2) 0 0 calc(var(--d)/-2)}
+.bottom{width:var(--w);height:var(--d);margin:calc(var(--d)/-2) 0 0 calc(var(--w)/-2);transform:rotateX(-90deg) translateZ(calc(var(--h)/2));filter:brightness(.55)}
+.fF,.fB{width:var(--w);height:calc(var(--d)/2);margin:calc(var(--d)/-4) 0 0 calc(var(--w)/-2);transform-origin:50% 100%}
+.fL,.fR{width:var(--d);height:calc(var(--w)/2);margin:calc(var(--w)/-4) 0 0 calc(var(--d)/-2);transform-origin:50% 100%}
+.front{transform:translateZ(calc(var(--d)/2))}
+.back{transform:rotateY(180deg) translateZ(calc(var(--d)/2));filter:brightness(.78)}
+.right{transform:rotateY(90deg) translateZ(calc(var(--w)/2));filter:brightness(.84)}
+.left{transform:rotateY(-90deg) translateZ(calc(var(--w)/2));filter:brightness(.72)}
+.fF{transform:translateZ(calc(var(--d)/2)) translateY(calc(var(--h)/-2 - var(--d)/4)) rotateX(var(--a2f,-115deg));filter:brightness(1.08)}
+.fB{transform:rotateY(180deg) translateZ(calc(var(--d)/2)) translateY(calc(var(--h)/-2 - var(--d)/4)) rotateX(var(--a2f,-115deg));filter:brightness(.88)}
+.fR{transform:rotateY(90deg) translateZ(calc(var(--w)/2)) translateY(calc(var(--h)/-2 - var(--w)/4 + 2px)) rotateX(var(--a1f,-115deg));filter:brightness(.96)}
+.fL{transform:rotateY(-90deg) translateZ(calc(var(--w)/2)) translateY(calc(var(--h)/-2 - var(--w)/4 + 2px)) rotateX(var(--a1f,-115deg));filter:brightness(.82)}
+.tape{position:absolute;left:50%;top:50%;width:var(--w);height:34px;margin:-17px 0 0 calc(var(--w)/-2);background:#10151C;color:var(--a1);
+ transform:rotateX(90deg) translateZ(calc(var(--h)/2 + 1px)) scaleX(var(--t,0));display:grid;place-items:center;font:700 11px "Bricolage Grotesque",sans-serif;letter-spacing:.04em;overflow:hidden;white-space:nowrap}
+.f b{font:700 calc(var(--w)/9) "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;line-height:1}
+.f small{font:600 calc(var(--w)/21) Figtree,sans-serif;margin-top:.5em;display:block;opacity:.75}
+.right b,.left b{font-size:calc(var(--d)/9)}.right small,.left small{font-size:calc(var(--d)/21)}
+.floor{position:absolute;width:calc(var(--w)*1.7);height:calc(var(--w)*.5);border-radius:50%;background:radial-gradient(#000a,#0000 68%);transform:translateY(calc(var(--h)/2 + 36px)) rotateX(75deg) translateZ(-40px)}
+.halo{position:absolute;inset:8% 0 0;background:radial-gradient(closest-side,var(--glow),#0000);filter:blur(10px);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.8}}
+
+/* hero */
+.hero{height:300vh;position:relative}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px)}
+.aurora i:nth-child(1){width:46vw;height:46vw;left:-8vw;top:-12vw;background:var(--glow);animation:drift 18s ease-in-out infinite alternate}
+.aurora i:nth-child(2){width:40vw;height:40vw;right:-10vw;top:25vh;background:var(--glow2);animation:drift 22s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.15)}}
+.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2rem;padding-top:80px}
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.ln>span{display:block;transform:translateY(110%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
+.ln:nth-child(2)>span{animation-delay:.12s}.ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes up{to{transform:none}}
+.hero-mark{position:relative;width:clamp(84px,8vw,112px);aspect-ratio:1;margin:0 0 1.35rem;animation:markIn .8s .08s cubic-bezier(.2,.8,.2,1) both,markFloat 5s 1s ease-in-out infinite}
+.hero-mark::after{content:"";position:absolute;inset:-8px;border:1px solid var(--a2);border-radius:50%;opacity:.45;animation:markRing 3s ease-in-out infinite}
+.hero-mark img{display:block;width:100%;height:100%;object-fit:contain;padding:7px;border-radius:50%;background:#fff;filter:invert(1);box-shadow:0 14px 40px #0003,0 0 0 1px var(--line)}
+@keyframes markIn{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes markFloat{50%{translate:0 -5px}}
+@keyframes markRing{50%{transform:scale(1.05);opacity:.2}}
+.mute{color:var(--mute)}
+.lead{font-size:1.2rem;margin:1.6rem 0 2rem;opacity:0;animation:fade .9s .5s forwards}
+.hero .btns{display:flex;gap:.8rem;flex-wrap:wrap;opacity:0;animation:fade .9s .65s forwards}
+@keyframes fade{to{opacity:1}}
+.hero .scene{position:relative;height:100%;min-height:380px}
+.hero .box{--w:230px;--h:170px;--d:170px}
+.hero .scene>.in{transform:translateY(30px);position:relative;display:grid;place-items:center;width:100%}
+.chip{position:absolute;z-index:3;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:.7rem 1rem;font-size:.9rem;line-height:1.3;box-shadow:0 14px 40px #0002;animation:bob 6s ease-in-out infinite}
+.chip b{display:block;font:700 1.15rem "Bricolage Grotesque",sans-serif}
+.chip span{color:var(--mute)}
+.c1{top:16%;left:0}.c2{bottom:20%;right:0;animation-delay:-2s}.c3{top:34%;right:2%;animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#2fbf71;margin-right:.45rem;box-shadow:0 0 0 0 #2fbf7188;animation:ping 2s infinite}
+.dot.off{background:#e5484d;animation:none}
+@keyframes ping{to{box-shadow:0 0 0 10px #2fbf7100}}
+.hint{position:absolute;bottom:5%;left:0;right:0;text-align:center;font-weight:600;font-size:.95rem;color:var(--mute)}
+
+/* sections */
+section{padding:clamp(4.5rem,9vw,8rem) 0}
+.head{margin-bottom:3rem;max-width:760px;opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.head.in{opacity:1;transform:none}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:1.8rem;overflow:hidden;opacity:0;transform:translateY(24px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.card.in{opacity:1;transform:none}
+@media (hover:hover){.card.in:hover{transform:translateY(-6px)}}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),var(--glow),#0000 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
+.card h3{margin-bottom:.6rem}
+.tall{min-height:380px;display:flex;flex-direction:column;justify-content:space-between}
+.flute{width:100%;height:auto;margin-top:1.4rem;overflow:visible}
+.flute path{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000)}
+.flute .l{stroke:var(--mute)}.flute .m{stroke:url(#g);stroke-width:6}
+.in .flute path{animation:draw 2.4s cubic-bezier(.6,.1,.2,1) forwards}
+.in .flute .m{animation-delay:.8s}.in .flute .l2{animation-delay:.3s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.stack{display:grid;gap:6px;margin:1.4rem 0 0;width:90px}
+.stack i{height:12px;border-radius:4px;background:linear-gradient(135deg,var(--a1),var(--a2));opacity:0;transform:translateX(-20px)}
+.in .stack i{animation:slide .6s forwards}.in .stack i:nth-child(2){animation-delay:.15s;width:80%}.in .stack i:nth-child(3){animation-delay:.3s;width:60%}
+@keyframes slide{to{opacity:1;transform:none}}
+@media (min-width:861px){
+ .carton-card .stack{width:min(230px,100%);height:154px;align-self:center;grid-template-rows:repeat(3,1fr);align-content:end;justify-items:center;gap:7px;margin:auto 0 0}
+ .carton-card .stack i{height:auto;min-height:40px;width:100%;border-radius:7px;background:linear-gradient(90deg,#70451500 47%,#70451544 48% 52%,#70451500 53%),linear-gradient(155deg,#e1bc8d,#b77b42);box-shadow:inset 0 1px #fff8,0 5px 10px #32190018}
+ .carton-card .stack i:nth-child(2){width:78%;background:linear-gradient(90deg,#70451500 47%,#70451544 48% 52%,#70451500 53%),linear-gradient(155deg,#d5a873,#a96d37)}
+ .carton-card .stack i:nth-child(3){width:58%;background:linear-gradient(90deg,#70451500 47%,#70451544 48% 52%,#70451500 53%),linear-gradient(155deg,#c9945d,#965d2e)}
+}
+.route{position:relative;height:6px;margin:2.2rem 0 1rem;border-radius:9px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,#0000 8px 14px)}
+.route em{position:absolute;top:-9px;left:0;width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,var(--a1),var(--a2));animation:go 3.4s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes go{0%{left:0}70%,100%{left:calc(100% - 24px)}}
+.stars{position:relative;display:inline-block;font-size:1.6rem;letter-spacing:.15rem;color:var(--line);line-height:1;margin:.4rem 0 1rem}
+.stars span{position:absolute;left:0;top:0;width:0;overflow:hidden;white-space:nowrap;color:var(--a1);transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.in .stars span{width:94%}
+.big{font:700 clamp(4.5rem,10vw,7.5rem)/.9 "Bricolage Grotesque",sans-serif;letter-spacing:-.05em}
+.days{display:flex;gap:.4rem;margin:1.2rem 0}
+.days b{flex:1;text-align:center;padding:.6rem 0;border-radius:12px;font-weight:600;font-size:.9rem;background:linear-gradient(135deg,var(--a1),var(--a2));color:#1A0E03}
+.days b.x{background:none;border:1px dashed var(--line);color:var(--mute)}
+.days b.t{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--a2)}
+.hrs{display:flex;justify-content:space-between;padding:.7rem 0;border-top:1px solid var(--line);font-weight:500}
+.hrs span:first-child{color:var(--mute)}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.contact-card{min-height:210px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none}
+.contact-card h3{overflow-wrap:anywhere}
+.contact-label{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--a2);text-transform:uppercase}
+.contact-action{font-weight:600;color:var(--mute)}
+
+/* tool */
+.panel{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:36px;padding:clamp(1.2rem,3vw,2.4rem)}
+.panel .scene{position:relative;height:380px;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 50% 40%,var(--glow),#0000 65%),linear-gradient(var(--line) 1px,#0000 1px) 0 0/100% 38px,linear-gradient(90deg,var(--line) 1px,#0000 1px) 0 0/38px 100%,var(--bg);border:1px solid var(--line)}
+.panel .box{--w:132px;--h:88px;--d:110px}
+.panel .scene>.in{transform:translateY(20px)}
+.dims{position:absolute;left:14px;bottom:12px;font-weight:600;font-size:.9rem;color:var(--mute)}
+.field{display:grid;grid-template-columns:5rem 1fr 4.5rem;gap:1rem;align-items:center;margin-bottom:1.1rem;font-weight:600}
+.field output{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:9px;background:var(--line);outline-offset:6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));border:3px solid var(--card);box-shadow:0 2px 10px #0004;cursor:grab}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--a2);border:3px solid var(--card);cursor:grab}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px}
+.seg button{font:600 .95rem Figtree,sans-serif;color:var(--mute);background:none;border:0;border-radius:99px;padding:.5rem 1rem;cursor:pointer;transition:.25s}
+.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--a1),var(--a2));color:#1A0E03}
+input[type=number],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.6rem .9rem;width:100%}
+textarea{resize:none;height:5.6rem;margin:1rem 0}
+.vol{font:700 2.3rem "Bricolage Grotesque",sans-serif;letter-spacing:-.04em}
+.vol small{font:500 1rem Figtree;color:var(--mute);letter-spacing:0;margin-left:.4rem}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.map{position:relative;min-height:380px;padding:0;overflow:hidden;background:var(--card)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.9) contrast(1.02)}
+.map-badge{position:absolute;z-index:2;top:1rem;left:1rem;display:grid;gap:.15rem;max-width:calc(100% - 2rem);padding:.75rem 1rem;border:1px solid #fff9;border-radius:14px;background:#fffE;color:#17212b;box-shadow:0 8px 26px #15212b24;backdrop-filter:blur(12px)}
+.map-badge strong{font:700 1rem "Bricolage Grotesque",sans-serif}
+.map-badge span{color:#596575;font-size:.84rem}
+.map-directions{position:absolute;z-index:2;right:1rem;bottom:1rem;display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border:1px solid #fff5;border-radius:99px;background:#111a;color:#fff;text-decoration:none;font-weight:600;box-shadow:0 8px 24px #0003;backdrop-filter:blur(12px);transition:transform .2s,background .2s}
+.map-directions:hover{transform:translateY(-2px);background:#263442}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 1.6rem;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:.3rem .9rem;font-size:.92rem;font-weight:500}
+footer{padding:2rem 0 3rem;color:var(--mute);font-size:.95rem;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+ .links{display:none}.pill{gap:1rem}
+ .stage{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:100px;gap:0}
+ .hero .box{--w:170px;--h:128px;--d:128px}
+ .hero .scene{min-height:260px}.c3{display:none}.c1{top:2%}.c2{bottom:12%}
+ .lead{font-size:1.05rem;margin:1rem 0 1.2rem}
+ .bento,.panel,.visit{grid-template-columns:1fr}
+ .contact-grid{grid-template-columns:1fr}
+ .s4,.s3,.s2{grid-column:auto}.tall{min-height:0}
+ .panel .scene{height:300px}
+ .field{grid-template-columns:4.2rem 1fr 4rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ln>span,.lead,.hero .btns,.card{opacity:1;transform:none}.flute path{stroke-dashoffset:0}.stars span{width:94%}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+<nav><div class="pill">
+ <a class="logo" href="#top"><img src="Adobe%20Express%20-%20file%20(1).png" alt="" width="32" height="32">Janani Packes</a>
+ <div class="links"><a href="#make">What we make</a><a href="#size">Size your box</a><a href="#visit">Visit</a></div>
+ <a class="btn sm" href="#contact">Contact us</a>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="stage wrap">
+  <div>
+     <div class="hero-mark"><img src="Adobe%20Express%20-%20file%20(1).png" alt="Janani Packes company logo" width="112" height="112"></div>
+   <h1><span class="ln"><span>Strong boxes,</span></span><span class="ln"><span class="mute">delivered on</span></span><span class="ln"><span class="mute">schedule.</span></span></h1>
+   <p class="lead">Janani Packes makes corrugated and carton boxes in Coimbatore, for businesses across every industry.</p>
+   <div class="btns"><a class="btn" href="#size">Size your box</a><a class="btn ghost" href="#visit">Find the shop</a></div>
+  </div>
+  <div class="scene">
+   <div class="halo" aria-hidden="true"></div>
+   <div class="chip c1"><b>4.7 rating</b><span>24 Google reviews</span></div>
+   <div class="chip c2"><b><i class="dot" id="dot"></i><span id="openT" style="color:var(--ink)">Checking</span></b><span>Mon to Sat, 9 AM to 10 PM</span></div>
+   <div class="chip c3"><b>Bulk delivery</b><span>On schedule</span></div>
+   <div class="in" aria-hidden="true"><div class="box" id="heroBox"></div></div>
+   <div class="hint" id="hint">Scroll to seal the box</div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section id="make">
+ <div class="wrap">
+  <div class="head"><h2>Everything you need to pack and ship</h2></div>
+  <div class="bento">
+   <div class="card s4 tall"><div><h3>Corrugated boxes</h3><p>Strong fluted board for shipping, storage and heavy loads. The wave between the two liners is what resists crushing.</p></div>
+    <svg class="flute" viewBox="0 0 600 140" role="img" aria-label="Corrugated board cross-section: a wavy layer between two flat liners">
+     <defs><linearGradient id="g"><stop offset="0" stop-color="#FFB867"/><stop offset="1" stop-color="#F2711C"/></linearGradient></defs>
+     <path class="l l1" d="M0 16H600"/><path class="l l2" d="M0 124H600"/><path class="m" id="wave" d=""/>
+    </svg></div>
+  <div class="card s2 tall carton-card"><div><h3>Carton boxes</h3><p>Lightweight, clean-fold cartons for retail products and everyday packing.</p></div><div class="stack" aria-hidden="true"><i></i><i></i><i></i></div></div>
+   <div class="card s2"><h3>Bulk orders</h3><p>Made in quantity and delivered Monday to Saturday.</p><div class="route"><em></em></div></div>
+   <div class="card s2"><div class="big" data-count="4.7">4.7</div><div class="stars" aria-label="4.7 out of 5 stars">★★★★★<span>★★★★★</span></div><p style="margin:0">Customers mention quality, fair prices and on-time delivery.</p></div>
+   <div class="card s2"><h3>Opening days</h3><div class="days" id="days"></div><div class="hrs"><span>Shop</span><span>9 AM to 10 PM</span></div><div class="hrs"><span>Delivery</span><span>9 AM to 6:30 PM</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="size" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2>Size your box and send us the numbers</h2></div>
+  <div class="panel card" style="opacity:1;transform:none">
+   <div class="scene" aria-hidden="true"><div class="in"><div class="box" id="toolBox"></div></div><div class="dims" id="dims"></div></div>
+   <div>
+    <div class="field"><label for="L">Length</label><input id="L" type="range" min="10" max="80" value="60"><output id="Lo"></output></div>
+    <div class="field"><label for="W">Width</label><input id="W" type="range" min="10" max="60" value="50"><output id="Wo"></output></div>
+    <div class="field"><label for="H">Height</label><input id="H" type="range" min="5" max="60" value="40"><output id="Ho"></output></div>
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:1.2rem">
+     <div class="seg" role="group" aria-label="Board type"><button type="button" aria-pressed="true" data-t="corrugated">Corrugated</button><button type="button" aria-pressed="false" data-t="carton">Carton</button></div>
+     <input id="Q" type="number" min="1" value="500" aria-label="Quantity" style="width:6.5rem">
+    </div>
+    <div class="vol" id="vol"></div>
+    <textarea id="msg" readonly aria-label="Your enquiry"></textarea>
+    <button class="btn" id="copy" type="button">Copy enquiry</button>
+    <span id="copied" role="status" style="margin-left:1rem;font-weight:600"></span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2>Let’s talk packaging</h2></div>
+  <div class="contact-grid">
+   <a class="card contact-card" href="mailto:jananipacked20@gmail.com">
+    <span class="contact-label">Email</span><h3>jananipacked20@gmail.com</h3><span class="contact-action">Send an enquiry ↗</span>
+   </a>
+   <a class="card contact-card" href="tel:+918489360614">
+    <span class="contact-label">Call</span><h3>+91 8489360614</h3><span class="contact-action">Talk to our team ↗</span>
+   </a>
+   <a class="card contact-card" href="https://maps.app.goo.gl/r7CUB8naGeQAsAj67" target="_blank" rel="noopener">
+    <span class="contact-label">Find us</span><h3>Ganapathy, Coimbatore</h3><span class="contact-action">Open directions ↗</span>
+   </a>
+  </div>
+ </div>
+</section>
+
+<section id="visit" style="padding-top:0">
+ <div class="wrap">
+  <div class="head"><h2>Visit the shop in Ganapathy</h2></div>
+  <div class="visit">
+   <div class="card">
+    <h3>Janani Packes</h3>
+    <p style="margin-top:.8rem">Udayampalayam, Gandhi Nagar, Ganapathy, Coimbatore, Tamil Nadu 641049</p>
+    <ul class="tags"><li>Free parking</li><li>Card payments</li><li>Wheelchair-accessible seating</li></ul>
+    <a class="btn" href="https://maps.app.goo.gl/r7CUB8naGeQAsAj67" target="_blank" rel="noopener">Get directions</a>
+   </div>
+  <div class="card map">
+   <iframe title="Map showing Janani Packes in Ganapathy, Coimbatore" src="https://maps.google.com/maps?q=11.0603879%2C76.9764677&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+   <div class="map-badge"><strong>Janani Packes</strong><span>Ganapathy, Coimbatore</span></div>
+   <a class="map-directions" href="https://maps.app.goo.gl/r7CUB8naGeQAsAj67" target="_blank" rel="noopener">Get directions <span aria-hidden="true">↗</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Janani Packes, Ganapathy, Coimbatore. Corrugated and carton boxes.</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function build(el){
+ el.innerHTML='<div class="floor"></div><div class="f bottom"></div>'+
+ '<div class="f back"><b>Made to carry</b></div>'+
+ '<div class="f left"><b>This side up</b><small>Handle with care</small></div>'+
+ '<div class="f right"><b>Coimbatore</b><small>Ganapathy</small></div>'+
+ '<div class="f front"><b>Janani<br>Packes</b><small>Corrugated and carton boxes</small></div>'+
+ '<div class="f fB"></div><div class="f fF"></div><div class="f fL"></div><div class="f fR"></div>'+
+ '<div class="tape">JANANI PACKES   JANANI PACKES   JANANI PACKES   JANANI PACKES</div>';
+}
+function fold(el,p){
+ el.style.setProperty('--a1f',(-115+205*ease(clamp(p*2)))+'deg');
+ el.style.setProperty('--a2f',(-115+205*ease(clamp(p*2-1)))+'deg');
+ el.style.setProperty('--t',clamp((p-.92)/.08));
+}
+// hero scroll
+const hb=$('#heroBox');build(hb);const hero=$('.hero');let tick=false;
+function onScroll(){
+ const r=hero.getBoundingClientRect(),p=reduce?1:clamp(-r.top/(r.height-innerHeight));
+ fold(hb,p);hb.style.setProperty('--ry',(-40+p*175)+'deg');
+ hb.parentElement.style.transform='translateY(30px) scale('+(1+p*.12)+')';
+ $('#hint').textContent=p>=.995?'Sealed. Ready to ship.':'Scroll to seal the box';
+ tick=false;
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+
+// flute
+let d='M0 70 Q10 -14 20 70';for(let k=2;k<=30;k++)d+=' T'+(k*20)+' 70';
+$('#wave').setAttribute('d',d);
+document.querySelectorAll('.flute path').forEach(p=>p.style.setProperty('--len',Math.ceil(p.getTotalLength())+2));
+
+// reveal + spotlight
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.head,.bento .card,.contact-grid .card').forEach((el,i)=>{if(el.classList.contains('card'))el.style.transitionDelay=(i*70)+'ms';io.observe(el)});
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+document.querySelectorAll('.visit .card').forEach(c=>{c.style.opacity=1;c.style.transform='none'});
+
+// size tool
+const tb=$('#toolBox');build(tb);fold(tb,1);
+let vis=false;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('.panel .scene'));
+let ry=-30;(function spin(){if(vis&&!reduce){ry+=.4;tb.style.setProperty('--ry',ry+'deg')}requestAnimationFrame(spin)})();
+let type='corrugated';
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{type=b.dataset.t;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));update()});
+function update(){
+ const L=+$('#L').value,W=+$('#W').value,H=+$('#H').value,Q=Math.max(1,+$('#Q').value||1);
+ $('#Lo').textContent=L+' cm';$('#Wo').textContent=W+' cm';$('#Ho').textContent=H+' cm';
+ tb.style.setProperty('--w',L*2.2+'px');tb.style.setProperty('--d',W*2.2+'px');tb.style.setProperty('--h',H*2.2+'px');
+ $('#vol').innerHTML=(L*W*H/1000).toFixed(1)+'<small>litres</small>';
+ $('#dims').textContent=L+' x '+W+' x '+H+' cm';
+ $('#msg').value='Hello Janani Packes, I would like '+Q+' '+type+' boxes, size '+L+' x '+W+' x '+H+' cm (length x width x height). Please share the price and delivery time.';
+ $('#copied').textContent='';
+}
+['L','W','H','Q'].forEach(i=>$('#'+i).addEventListener('input',update));update();
+$('#copy').onclick=async()=>{
+ const m=$('#msg');
+ try{await navigator.clipboard.writeText(m.value);$('#copied').textContent='Copied'}
+ catch(e){m.select();try{document.execCommand('copy');$('#copied').textContent='Copied'}catch(_){$('#copied').textContent='Press and hold the text to copy'}}
+};
+
+// India time: open now + weekday pills
+(function(){
+ const p=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
+ const day=p.find(x=>x.type==='weekday').value,h=+p.find(x=>x.type==='hour').value%24;
+ const open=day!=='Sun'&&h>=9&&h<22;
+ $('#openT').textContent=open?'Open now':'Closed now';$('#dot').classList.toggle('off',!open);
+ $('#days').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(n=>'<b class="'+(n==='Sun'?'x ':'')+(n===day?'t':'')+'">'+n.slice(0,1)+'</b>').join('');
+})();
+</script>
+</body>
+</html>
